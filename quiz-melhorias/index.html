@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Quiz gamificado sobre HTML5, CSS, responsividade, acessibilidade, inteligência artificial e AGENTS.md.">
+  <title>Desafio Web Responsiva | Senac PR</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand-area">
+      <a class="brand" href="https://www.pr.senac.br/principal/" target="_blank" rel="noopener noreferrer" aria-label="Abrir o site oficial do Senac Paraná">
+        <img src="assets/logo-senac.png" alt="Senac Paraná">
+      </a>
+      <div class="brand-copy">
+        <span>Paraná</span>
+        <strong>Desafio Web Responsiva</strong>
+      </div>
+    </div>
+    <div class="header-ribbon" aria-hidden="true"></div>
+  </header>
+
+  <main class="app-shell">
+    <section class="summary-bar" aria-label="Resumo da competição">
+      <div><strong id="team-count">0</strong><span>equipes</span></div>
+      <div><strong id="answered-count">0</strong><span>respondidas</span></div>
+      <div><strong id="remaining-count">24</strong><span>restantes</span></div>
+    </section>
+
+    <section id="setup-screen" class="screen active" aria-labelledby="setup-title">
+      <div class="hero-card">
+        <div class="hero-copy">
+          <p class="eyebrow">Aprender fazendo</p>
+          <h1 id="setup-title">Quem domina as melhorias da web responsiva?</h1>
+          <p>Forme as equipes, escolha a quantidade de questões e coloque em prática seus conhecimentos sobre HTML5, CSS, acessibilidade, inteligência artificial e evolução orientada por <code>AGENTS.md</code>.</p>
+
+          <form id="team-form" class="team-form">
+            <div class="form-heading">
+              <label>Equipes participantes</label>
+              <button id="add-team-button" class="button button-ghost button-small" type="button">Adicionar equipe</button>
+            </div>
+            <div id="team-inputs" class="team-inputs"></div>
+            <p id="setup-error" class="setup-error" role="alert" hidden></p>
+
+            <div class="allocation">
+              <label for="questions-per-team">Questões por equipe</label>
+              <input id="questions-per-team" type="number" min="1" value="1" inputmode="numeric">
+              <small id="allocation-hint">2 equipes × 1 questão = 2 questões</small>
+            </div>
+
+            <div class="setup-options">
+              <label><input id="shuffle-questions" type="checkbox"> Embaralhar questões</label>
+              <label><input id="shuffle-teams" type="checkbox"> Sortear equipes</label>
+            </div>
+
+            <button class="button button-primary start-button" type="submit">Iniciar desafio</button>
+          </form>
+        </div>
+
+        <div class="hero-visual" aria-hidden="true">
+          <div class="device desktop"><span></span><i></i><i></i><i></i></div>
+          <div class="device tablet"><span></span><i></i><i></i></div>
+          <div class="device mobile"><span></span><i></i><i></i><i></i></div>
+          <div class="responsive-lines"></div>
+        </div>
+      </div>
+
+      <div class="steps">
+        <article><span>01</span><div><strong>Forme as equipes</strong><p>Cadastre pelo menos dois grupos.</p></div></article>
+        <article><span>02</span><div><strong>Escolha a questão</strong><p>Cada equipe joga em seu turno.</p></div></article>
+        <article><span>03</span><div><strong>Some pontos</strong><p>Básica 8 · Intermediária 10 · Avançada 12.</p></div></article>
+      </div>
+    </section>
+
+    <section id="board-screen" class="screen" aria-labelledby="board-title">
+      <div id="turn-banner" class="turn-banner" aria-live="polite">
+        <div><span>Vez da equipe</span><strong id="current-team-name"></strong></div>
+        <p>Escolha uma questão disponível</p>
+      </div>
+
+      <div id="team-ranking" class="team-ranking" aria-label="Placar das equipes"></div>
+
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Painel de questões</p>
+          <h2 id="board-title">Qual será o próximo desafio?</h2>
+        </div>
+        <div class="toolbar">
+          <button id="restart-button" class="button button-ghost" type="button">Reiniciar placar</button>
+          <button id="new-game-button" class="button button-ghost" type="button">Novas equipes</button>
+        </div>
+      </div>
+
+      <div id="question-grid" class="question-grid" aria-live="polite"></div>
+
+      <div class="legend" aria-label="Legenda">
+        <span><i class="legend-dot available"></i>Disponível</span>
+        <span><i class="difficulty-dot basic"></i>Básica · 8</span>
+        <span><i class="difficulty-dot intermediate"></i>Intermediária · 10</span>
+        <span><i class="difficulty-dot advanced"></i>Avançada · 12</span>
+        <span><i class="legend-dot correct"></i>Acerto</span>
+        <span><i class="legend-dot incorrect"></i>Erro</span>
+      </div>
+    </section>
+
+    <section id="question-screen" class="screen" aria-labelledby="question-title">
+      <div class="question-team"><span>Respondendo agora</span><strong id="question-team-name"></strong></div>
+      <article class="question-card">
+        <div class="question-meta">
+          <span id="question-number"></span>
+          <span id="question-topic"></span>
+          <span id="question-difficulty"></span>
+        </div>
+        <h2 id="question-title"></h2>
+        <div id="options" class="options" role="group" aria-label="Alternativas"></div>
+
+        <div id="feedback" class="feedback" hidden aria-live="assertive">
+          <div class="feedback-score" aria-hidden="true"></div>
+          <div><strong id="feedback-title"></strong><p id="feedback-text"></p></div>
+        </div>
+
+        <div class="question-actions">
+          <button id="continue-button" class="button button-primary" type="button" hidden>Próxima equipe</button>
+        </div>
+      </article>
+    </section>
+
+    <section id="finish-screen" class="screen" aria-labelledby="finish-title">
+      <div class="finish-card">
+        <div class="trophy" aria-hidden="true">★</div>
+        <p class="eyebrow">Desafio concluído</p>
+        <h2 id="finish-title">Resultado final</h2>
+        <p id="finish-message"></p>
+        <div id="final-ranking" class="final-ranking"></div>
+        <div class="finish-actions">
+          <button id="review-button" class="button button-primary" type="button">Revisar painel</button>
+          <button id="play-again-button" class="button button-ghost" type="button">Jogar novamente</button>
+          <button id="change-teams-button" class="button button-ghost" type="button">Trocar equipes</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>Projeto educacional demonstrativo · Funciona localmente</span>
+    <span>Identidade visual inspirada no Senac Paraná</span>
+  </footer>
+
+  <script src="questions.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
+
